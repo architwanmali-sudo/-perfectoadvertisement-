@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfecto Advertisement | Premium Digital Agency</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* =========================================
+       GLOBAL VARIABLES & RESET
+       ========================================= */
+    :root {
+      --bg-dark: #070707;
+      --bg-section: #0f0f0f;
+      --bg-card: #141414;
+      --bg-elevated: #1c1c1c;
+      --primary: #e50914;
+      --primary-hover: #ff1f2a;
+      --primary-glow: rgba(229, 9, 20, 0.25);
+      --whatsapp-green: #25D366;
+      --whatsapp-hover: #20ba5a;
+      --whatsapp-glow: rgba(37, 211, 102, 0.25);
+      --text-primary: #ffffff;
+      --text-secondary: #b0b0b0;
+      --text-muted: #666666;
+      --border: #222222;
+      --radius: 14px;
+      --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+
+    /* Utility */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* =========================================
+       NAVIGATION
+       ========================================= */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      background: rgba(7, 7, 7, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1.2rem 5%;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { display: flex; align-items: center; gap: 0.75rem; }
+    .logo img { height: 48px; width: auto; }
+    .logo-text { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.5px; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--text-secondary); text-decoration: none;
+      font-weight: 500; font-size: 0.95rem; transition: var(--transition);
+      position: relative;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -6px; left: 0;
+      width: 0; height: 2px; background: var(--primary);
+      transition: var(--transition);
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .mobile-menu-btn { display: none; background: none; border: none; color: var(--text-primary); font-size: 1.5rem; cursor: pointer; }
+
+    /* =========================================
+       BUTTONS
+       ========================================= */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 14px 32px; background: var(--primary); color: #fff;
+      text-decoration: none; border-radius: 8px; font-weight: 600;
+      border: none; cursor: pointer; transition: var(--transition);
+      text-transform: uppercase; letter-spacing: 0.5px; font-size: 0.9rem;
+    }
+    .btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px var(--primary-glow);
+    }
+    .btn-outline {
+      background: transparent; border: 2px solid var(--primary);
+    }
+    .btn-outline:hover { background: var(--primary); }
+    
+    /* WhatsApp Button Styles */
+    .btn-whatsapp { 
+      background: var(--whatsapp-green); 
+    }
+    .btn-whatsapp:hover { 
+      background: var(--whatsapp-hover); 
+      box-shadow: 0 12px 40px var(--whatsapp-glow);
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .btn-white { background: #fff; color: #000; }
+    .btn-white:hover { background: #f0f0f0; }
+
+    /* =========================================
+       FLOATING WHATSAPP BUTTON
+       ========================================= */
+    .floating-whatsapp {
+      position: fixed; bottom: 30px; right: 30px;
+      background: var(--whatsapp-green);
+      color: #fff;
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      z-index: 9998;
+      text-decoration: none;
+      transition: transform 0.3s ease;
+      animation: pulse-green 2s infinite;
+    }
+    .floating-whatsapp:hover { transform: scale(1.1); background: var(--whatsapp-hover); }
+    
+    @keyframes pulse-green {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+      70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    /* =========================================
+       SECTION HEADERS
+       ========================================= */
+    .section-header { text-align: center; margin-bottom: 70px; }
+    .section-header h2 {
+      font-size: clamp(2rem, 5vw, 2.8rem); margin-bottom: 1rem;
+      background: linear-gradient(135deg, #fff 20%, var(--primary) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .section-header p { color: var(--text-secondary); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+    /* =========================================
+       EXISTING: HERO SECTION
+       ========================================= */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding-top: 100px;
+      background: 
+        radial-gradient(circle at 80% 20%, rgba(229,9,20,0.12), transparent 50%),
+        linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-section) 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -10%; right: -10%;
+      width: 500px; height: 500px; background: radial-gradient(circle, rgba(229,9,20,0.08), transparent 70%);
+      animation: pulse 6s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+    
+    .hero-content { position: relative; z-index: 2; max-width: 700px; }
+    .hero-content h1 {
+      font-size: clamp(2.8rem, 6vw, 4.5rem); line-height: 1.1; margin-bottom: 1.5rem; font-weight: 800;
+    }
+    .hero-content h1 span { color: var(--primary); }
+    .hero-content p { font-size: 1.15rem; color: var(--text-secondary); margin-bottom: 2.5rem; max-width: 560px; }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* =========================================
+       EXISTING: ABOUT SECTION
+       ========================================= */
+    .about { background: var(--bg-section); padding: 120px 5%; }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; max-width: 1200px; margin: 0 auto;
+    }
+    .about-visual {
+      position: relative; border-radius: var(--radius); overflow: hidden;
+      background: linear-gradient(135deg, #1a1a1a, #252525);
+      min-height: 450px; display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border);
+    }
+    .about-visual::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, transparent 40%, rgba(229,9,20,0.08) 100%);
+    }
+    .about-visual i { font-size: 5rem; color: var(--primary); opacity: 0.9; }
+    .about-content h2 { font-size: clamp(2rem, 4vw, 2.6rem); margin-bottom: 1.5rem; line-height: 1.2; }
+    .about-content p { color: var(--text-secondary); margin-bottom: 1.2rem; font-size: 1.05rem; line-height: 1.8; }
+
+    /* =========================================
+       EXISTING: SERVICES SECTION
+       ========================================= */
+    .services { padding: 120px 5%; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto;
+    }
+    .service-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      padding: 3rem 2rem; border-radius: var(--radius); text-align: center;
+      transition: var(--transition); position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--primary), transparent);
+      transform: scaleX(0); transition: var(--transition);
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(229,9,20,0.4);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .service-card i { font-size: 2.8rem; color: var(--primary); margin-bottom: 1.5rem; display: inline-block; }
+    .service-card h3 { margin-bottom: 0.8rem; font-size: 1.25rem; }
+    .service-card p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; }
+
+    /* =========================================
+       NEW: DEMO SECTION
+       ========================================= */
+    .demos { 
+      padding: 120px 5%; 
+      background: linear-gradient(180deg, var(--bg-dark) 0%, #0a0a0a 50%, var(--bg-dark) 100%);
+      position: relative;
+    }
+    .demos-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem; max-width: 1200px; margin: 0 auto;
+    }
+    .demo-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; cursor: pointer;
+      transition: var(--transition); position: relative;
+    }
+    .demo-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 
+        0 25px 50px rgba(0,0,0,0.5),
+        0 0 0 1px rgba(229,9,20,0.3),
+        0 0 60px rgba(229,9,20,0.15);
+      border-color: rgba(229,9,20,0.5);
+    }
+    .demo-card-image {
+      height: 220px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #161616, #1f1f1f);
+      position: relative; overflow: hidden;
+    }
+    .demo-card-image i { font-size: 3.5rem; color: var(--primary); transition: var(--transition); }
+    .demo-card:hover .demo-card-image i { transform: scale(1.1); }
+    .demo-card-image::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at center, rgba(229,9,20,0.15), transparent 70%);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .demo-card:hover .demo-card-image::after { opacity: 1; }
+    .demo-card-content { padding: 1.8rem; }
+    .demo-card-content h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+    .demo-card-content p {
+      color: var(--text-muted); font-size: 0.9rem;
+      display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;
+    }
+    .demo-card-content p i { color: var(--primary); font-size: 0.75rem; }
+
+    /* =========================================
+       DEMO MODAL (Website Inside Website)
+       ========================================= */
+    .demo-modal {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      background: var(--bg-dark); z-index: 99999;
+      overflow-y: auto; display: none;
+    }
+    .demo-modal.active { display: block; animation: modalFade 0.4s ease; }
+    @keyframes modalFade { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+
+    .demo-topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7,7,7,0.98);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 5%;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .demo-topbar-brand { display: flex; align-items: center; gap: 1rem; }
+    .demo-topbar-brand img { height: 42px; }
+    .demo-topbar-brand span { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.3px; }
+    .demo-back-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.6rem 1.2rem; background: transparent;
+      border: 1px solid var(--border); color: var(--text-primary);
+      border-radius: 8px; cursor: pointer; font-size: 0.9rem; font-weight: 500;
+      transition: var(--transition);
+    }
+    .demo-back-btn:hover {
+      border-color: var(--primary); color: var(--primary);
+      background: rgba(229,9,20,0.08);
+    }
+
+    /* Demo Hero */
+    .d-hero {
+      min-height: 75vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 4rem 5%;
+      background: 
+        radial-gradient(circle at 50% 50%, rgba(229,9,20,0.12), transparent 60%),
+        linear-gradient(180deg, var(--bg-dark), var(--bg-section));
+      position: relative;
+    }
+    .d-hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1rem; font-weight: 800;
+      background: linear-gradient(135deg, #fff, #ff6b6b);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .d-hero p { font-size: 1.25rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 2.5rem; }
+    .d-hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* Demo About */
+    .d-about { padding: 100px 5%; text-align: center; max-width: 800px; margin: 0 auto; }
+    .d-about h2 { font-size: 2rem; margin-bottom: 1.5rem; color: var(--primary); }
+    .d-about p { color: var(--text-secondary); font-size: 1.1rem; line-height: 1.9; }
+
+    /* Demo Services */
+    .d-services { padding: 100px 5%; background: var(--bg-section); }
+    .d-services h2 { text-align: center; font-size: 2rem; margin-bottom: 3.5rem; }
+    .d-services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem; max-width: 1100px; margin: 0 auto;
+    }
+    .d-svc {
+      background: var(--bg-card); border: 1px solid var(--border);
+      padding: 2.5rem 2rem; border-radius: var(--radius); text-align: center;
+      transition: var(--transition);
+    }
+    .d-svc:hover {
+      transform: translateY(-6px);
+      border-color: rgba(229,9,20,0.4);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    }
+    .d-svc i { font-size: 2.2rem; color: var(--primary); margin-bottom: 1.2rem; }
+    .d-svc h4 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .d-svc p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
+
+    /* Demo CTA */
+    .d-cta {
+      padding: 120px 5%; text-align: center;
+      background: 
+        radial-gradient(circle at 50% 50%, rgba(229,9,20,0.18), transparent 65%),
+        var(--bg-dark);
+    }
+    .d-cta h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 1rem; }
+    .d-cta > p { color: var(--text-secondary); margin-bottom: 2.5rem; font-size: 1.1rem; }
+    .d-cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* Demo Footer */
+    .d-footer {
+      text-align: center; padding: 2.5rem 5%;
+      background: var(--bg-card); border-top: 1px solid var(--border);
+    }
+    .d-footer p { color: var(--text-muted); font-size: 0.9rem; }
+    .d-footer .powered { margin-top: 0.5rem; font-size: 0.8rem; color: #444; }
+
+    /* =========================================
+       EXISTING: CONTACT SECTION
+       ========================================= */
+    .contact { padding: 120px 5%; background: var(--bg-section); }
+    .contact-box { max-width: 700px; margin: 0 auto; text-align: center; }
+    .contact-actions { display: flex; gap: 1rem; justify-content: center; margin-top: 2.5rem; flex-wrap: wrap; }
+
+    /* =========================================
+       EXISTING: FOOTER
+       ========================================= */
+    .main-footer {
+      text-align: center; padding: 2.5rem 5%;
+      background: var(--bg-dark); border-top: 1px solid var(--border);
+      color: var(--text-muted); font-size: 0.9rem;
+    }
+
+    /* =========================================
+       MOBILE RESPONSIVE
+       ========================================= */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: block; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-buttons, .contact-actions, .d-hero-actions, .d-cta-buttons { flex-direction: column; align-items: stretch; }
+      .btn { justify-content: center; }
+      .demos-grid { grid-template-columns: 1fr; }
+      .floating-whatsapp { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= NAVIGATION ================= -->
+  <nav>
+    <div class="logo">
+      <img src="https://kommodo.ai/i/N8bUw1QwajQ5XsqS9Ect" alt="Perfecto Advertisement">
+      <span class="logo-text">PERFECTO</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#demos">Demos</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+  </nav>
+
+  <!-- ================= EXISTING: HERO ================= -->
+  <section id="home" class="hero">
+    <div class="container hero-content fade-in">
+      <h1>Elevate Your Brand With <span>Perfecto</span></h1>
+      <p>We craft premium digital experiences that drive results. From stunning websites to powerful marketing strategies, we help your business stand out in the digital crowd.</p>
+      <div class="hero-buttons">
+        <a href="#demos" class="btn"><i class="fas fa-eye"></i> View Sample Websites</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXISTING: ABOUT ================= -->
+  <section id="about" class="about">
+    <div class="about-grid container fade-in">
+      <div class="about-visual">
+        <i class="fas fa-rocket"></i>
+      </div>
+      <div class="about-content">
+        <h2>Who We Are</h2>
+        <p>Perfecto Advertisement is a full-service digital agency specializing in web design, development, and brand strategy. We combine creativity with technology to deliver solutions that make an impact.</p>
+        <p>Our team of experts is dedicated to transforming your vision into reality, ensuring every pixel serves a purpose and every interaction tells your brand story.</p>
+        <a href="#contact" class="btn">Start a Project</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXISTING: SERVICES ================= -->
+  <section id="services" class="services">
+    <div class="container fade-in">
+      <div class="section-header">
+        <h2>Our Services</h2>
+        <p>Comprehensive digital solutions tailored to your business needs</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <i class="fas fa-laptop-code"></i>
+          <h3>Web Design & Development</h3>
+          <p>Custom, responsive websites built with modern technologies and stunning aesthetics.</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-bullhorn"></i>
+          <h3>Digital Marketing</h3>
+          <p>Strategic campaigns that increase visibility, engagement, and conversions.</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-paint-brush"></i>
+          <h3>Brand Identity</h3>
+          <p>Logo design, color palettes, and visual systems that define your brand.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NEW: DEMO SECTION ================= -->
+  <section id="demos" class="demos">
+    <div class="container fade-in">
+      <div class="section-header">
+        <h2>View Sample Websites</h2>
+        <p>Explore our portfolio of industry-specific designs. Click any card to preview a live demo.</p>
+      </div>
+      <div class="demos-grid">
+        <!-- 1. Gym -->
+        <div class="demo-card" onclick="openDemo('gym')">
+          <div class="demo-card-image"><i class="fas fa-dumbbell"></i></div>
+          <div class="demo-card-content">
+            <h3>Gym Website</h3>
+            <p><i class="fas fa-arrow-right"></i> Click to view demo</p>
+          </div>
+        </div>
+        <!-- 2. Hotel -->
+        <div class="demo-card" onclick="openDemo('hotel')">
+          <div class="demo-card-image"><i class="fas fa-hotel"></i></div>
+          <div class="demo-card-content">
+            <h3>Hotel Website</h3>
+            <p><i class="fas fa-arrow-right"></i> Click to view demo</p>
+          </div>
+        </div>
+        <!-- 3. Cafe -->
+        <div class="demo-card" onclick="openDemo('cafe')">
+          <div class="demo-card-image"><i class="fas fa-coffee"></i></div>
+          <div class="demo-card-content">
+            <h3>Cafe Website</h3>
+            <p><i class="fas fa-arrow-right"></i> Click to view demo</p>
+          </div>
+        </div>
+        <!-- 4. Clinic -->
+        <div class="demo-card" onclick="openDemo('clinic')">
+          <div class="demo-card-image"><i class="fas fa-hospital"></i></div>
+          <div class="demo-card-content">
+            <h3>Hospital / Clinic Website</h3>
+            <p><i class="fas fa-arrow-right"></i> Click to view demo</p>
+          </div>
+        </div>
+        <!-- 5. Real Estate -->
+        <div class="demo-card" onclick="openDemo('realestate')">
+          <div class="demo-card-image"><i class="fas fa-building"></i></div>
+          <div class="demo-card-content">
+            <h3>Real Estate Website</h3>
+            <p><i class="fas fa-arrow-right"></i> Click to view demo</p>
+          </div>
+        </div>
+        <!-- 6. E-commerce -->
+        <div class="demo-card" onclick="openDemo('ecommerce')">
+          <div class="demo-card-image"><i class="fas fa-shopping-cart"></i></div>
+          <div class="demo-card-content">
+            <h3>E-commerce Website</h3>
+            <p><i class="fas fa-arrow-right"></i> Click to view demo</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXISTING: CONTACT ================= -->
+  <section id="contact" class="contact">
+    <div class="container contact-box fade-in">
+      <div class="section-header">
+        <h2>Get In Touch</h2>
+        <p>Ready to transform your digital presence? Let's create something amazing together.</p>
+      </div>
+      <div class="contact-actions">
+        <a href="tel:+9189288894943" class="btn"><i class="fas fa-phone"></i> Call Now</a>
+        <!-- Updated with Default Message -->
+        <a href="https://wa.me/9189288894943?text=Hello%2C%20I%20am%20interested%20in%20getting%20a%20website%20for%20my%20business.%20Can%20you%20share%20more%20details%3F" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXISTING: FOOTER ================= -->
+  <footer class="main-footer">
+    <p>&copy; 2025 Perfecto Advertisement. All rights reserved.</p>
+  </footer>
+
+  <!-- ================= FLOATING WHATSAPP BUTTON ================= -->
+  <!-- Updated with Default Message -->
+  <a href="https://wa.me/9189288894943?text=Hello%2C%20I%20am%20interested%20in%20getting%20a%20website%20for%20my%20business.%20Can%20you%20share%20more%20details%3F" class="floating-whatsapp" target="_blank" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- ================= DEMO MODAL CONTAINER ================= -->
+  <div id="demoModal" class="demo-modal"></div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    // Demo Data
+    const demos = {
+      gym: {
+        name: 'XYZ Gym',
+        icon: 'fa-dumbbell',
+        subtitle: 'Transform Your Body, Transform Your Life',
+        about: 'XYZ Gym is a premier fitness destination offering state-of-the-art equipment and expert trainers dedicated to helping you achieve your health goals. Whether you are a beginner or a pro, we have everything you need to succeed.',
+        services: [
+          { icon: 'fa-user-ninja', title: 'Personal Training', desc: '1-on-1 sessions with certified trainers' },
+          { icon: 'fa-weight', title: 'Weight Loss Programs', desc: 'Customized plans to shed pounds safely' },
+          { icon: 'fa-heartbeat', title: 'Cardio & Strength', desc: 'Treadmills, cycles, and HIIT zones' },
+          { icon: 'fa-users', title: 'Group Classes', desc: 'Yoga, Zumba, and CrossFit sessions' },
+          { icon: 'fa-apple-alt', title: 'Nutrition Planning', desc: 'Meal plans tailored to your goals' },
+          { icon: 'fa-clock', title: '24/7 Access', desc: 'Train on your schedule, anytime' }
+        ]
+      },
+      hotel: {
+        name: 'XYZ Hotel',
+        icon: 'fa-hotel',
+        subtitle: 'Experience Luxury and Comfort Like Never Before',
+        about: 'Nestled in the heart of the city, XYZ Hotel offers world-class amenities, exquisite dining, and impeccable service for business and leisure travelers. Your perfect stay begins here.',
+        services: [
+          { icon: 'fa-bed', title: 'Luxury Rooms & Suites', desc: 'Spacious suites with premium bedding' },
+          { icon: 'fa-concierge-bell', title: 'Room Service', desc: '24/7 gourmet dining in your room' },
+          { icon: 'fa-wifi', title: 'Free High-Speed WiFi', desc: 'Seamless connectivity throughout' },
+          { icon: 'fa-spa', title: 'Spa & Wellness', desc: 'Rejuvenating treatments and massages' },
+          { icon: 'fa-plane', title: 'Airport Transfers', desc: 'Complimentary pick-up and drop-off' },
+          { icon: 'fa-utensils', title: 'Fine Dining', desc: 'Multi-cuisine restaurant and bar' }
+        ]
+      },
+      cafe: {
+        name: 'XYZ Cafe',
+        icon: 'fa-coffee',
+        subtitle: 'Where Every Cup Tells a Story',
+        about: 'XYZ Cafe is your neighborhood retreat for artisanal coffee, freshly baked goods, and meaningful conversations in a warm, inviting atmosphere. Come for the coffee, stay for the vibe.',
+        services: [
+          { icon: 'fa-mug-hot', title: 'Freshly Brewed Coffee', desc: 'Single-origin beans roasted to perfection' },
+          { icon: 'fa-cookie-bite', title: 'Gourmet Snacks', desc: 'Pastries, sandwiches, and desserts' },
+          { icon: 'fa-couch', title: 'Cozy Ambience', desc: 'Warm interiors with comfortable seating' },
+          { icon: 'fa-wifi', title: 'Free WiFi', desc: 'Stay connected while you unwind' },
+          { icon: 'fa-sun', title: 'Outdoor Seating', desc: 'Al fresco dining in a garden setting' },
+          { icon: 'fa-music', title: 'Live Music Nights', desc: 'Acoustic performances every weekend' }
+        ]
+      },
+      clinic: {
+        name: 'XYZ Clinic',
+        icon: 'fa-hospital',
+        subtitle: 'Your Health, Our Priority',
+        about: 'XYZ Clinic provides comprehensive healthcare services with experienced physicians, modern diagnostics, and compassionate patient care. We are committed to keeping you and your family healthy.',
+        services: [
+          { icon: 'fa-stethoscope', title: 'General Consultation', desc: 'Expert doctors for all age groups' },
+          { icon: 'fa-microscope', title: 'Diagnostic Services', desc: 'Advanced lab tests and imaging' },
+          { icon: 'fa-tooth', title: 'Dental Care', desc: 'Complete oral health solutions' },
+          { icon: 'fa-baby', title: 'Pediatrics', desc: 'Specialized care for children' },
+          { icon: 'fa-ambulance', title: 'Emergency Services', desc: '24/7 emergency care available' },
+          { icon: 'fa-pills', title: 'Pharmacy', desc: 'In-house medicine dispensary' }
+        ]
+      },
+      realestate: {
+        name: 'XYZ Properties',
+        icon: 'fa-building',
+        subtitle: 'Find Your Dream Property Today',
+        about: 'XYZ Properties is a trusted real estate partner offering residential and commercial properties with complete transparency and professional guidance. Let us help you find your perfect space.',
+        services: [
+          { icon: 'fa-home', title: 'Residential Sales', desc: 'Apartments, villas, and plots' },
+          { icon: 'fa-briefcase', title: 'Commercial Spaces', desc: 'Offices, retail, and warehouses' },
+          { icon: 'fa-tasks', title: 'Property Management', desc: 'End-to-end asset management' },
+          { icon: 'fa-balance-scale', title: 'Legal Assistance', desc: 'Documentation and verification' },
+          { icon: 'fa-landmark', title: 'Home Loans', desc: 'Financing support from top banks' },
+          { icon: 'fa-key', title: 'Rental Services', desc: 'Premium rentals for every budget' }
+        ]
+      },
+      ecommerce: {
+        name: 'XYZ Store',
+        icon: 'fa-shopping-cart',
+        subtitle: 'Premium Products at Your Fingertips',
+        about: 'XYZ Store is your one-stop e-commerce destination for curated products with fast delivery, secure payments, and exceptional customer support. Shop smart, live better.',
+        services: [
+          { icon: 'fa-boxes', title: 'Wide Product Range', desc: 'Thousands of products across categories' },
+          { icon: 'fa-shipping-fast', title: 'Fast Delivery', desc: 'Express shipping to your doorstep' },
+          { icon: 'fa-undo', title: 'Easy Returns', desc: 'Hassle-free 30-day return policy' },
+          { icon: 'fa-headset', title: '24/7 Support', desc: 'Round-the-clock customer assistance' },
+          { icon: 'fa-tags', title: 'Exclusive Deals', desc: 'Member-only discounts and offers' },
+          { icon: 'fa-shield-alt', title: 'Secure Payments', desc: 'Encrypted transactions guaranteed' }
+        ]
+      }
+    };
+
+    // WhatsApp Message Logic
+    const waNumber = "9189288894943";
+    const defaultMsg = "Hello, I am interested in getting a website for my business. Can you share more details?";
+    
+    const smartMessages = {
+      gym: "Hi, I want a website for my gym",
+      hotel: "Hi, I want a website for my hotel",
+      cafe: "Hi, I want a website for my cafe",
+      clinic: "Hi, I want a website for my clinic",
+      realestate: "Hi, I want a website for my real estate business",
+      ecommerce: "Hi, I want a website for my e-commerce store"
+    };
+
+    function getWhatsAppUrl(type) {
+      let text = smartMessages[type] || defaultMsg;
+      return `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+    }
+
+    // Open Demo
+    function openDemo(key) {
+      const d = demos[key];
+      const modal = document.getElementById('demoModal');
+      const waUrl = getWhatsAppUrl(key);
+      const defaultWaUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(defaultMsg)}`; // For CTA section
+      
+      modal.innerHTML = `
+        <div class="demo-topbar">
+          <div class="demo-topbar-brand">
+            <img src="https://kommodo.ai/i/N8bUw1QwajQ5XsqS9Ect" alt="Logo">
+            <span>${d.name}</span>
+          </div>
+          <button class="demo-back-btn" onclick="closeDemo()">
+            <i class="fas fa-arrow-left"></i> Back to Main Website
+          </button>
+        </div>
+
+        <section class="d-hero">
+          <div>
+            <h1>Welcome to ${d.name}</h1>
+            <p>${d.subtitle}</p>
+            <div class="d-hero-actions">
+              <a href="tel:+${waNumber}" class="btn"><i class="fas fa-phone"></i> Call Now</a>
+              <!-- Uses Smart Message for Demo Header -->
+              <a href="${waUrl}" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="d-about">
+          <h2>About Us</h2>
+          <p>${d.about}</p>
+        </section>
+
+        <section class="d-services">
+          <h2>Our Services</h2>
+          <div class="d-services-grid">
+            ${d.services.map(s => `
+              <div class="d-svc">
+                <i class="fas ${s.icon}"></i>
+                <h4>${s.title}</h4>
+                <p>${s.desc}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <section class="d-cta">
+          <h2>Want a website like this for your business?</h2>
+          <p>Get a premium, mobile-friendly website built for your brand today.</p>
+          <div class="d-cta-buttons">
+            <a href="tel:+${waNumber}" class="btn btn-white" style="color:#000;"><i class="fas fa-phone"></i> Call Now</a>
+            <!-- Uses Default Message for "Want a website like this" CTA -->
+            <a href="${defaultWaUrl}" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+          </div>
+        </section>
+
+        <footer class="d-footer">
+          <p>This is a demo website for preview purposes only.</p>
+          <p class="powered">Powered by Perfecto Advertisement</p>
+        </footer>
+      `;
+      
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      modal.scrollTop = 0;
+    }
+
+    // Close Demo
+    function closeDemo() {
+      const modal = document.getElementById('demoModal');
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Escape key to close
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDemo(); });
+
+    // Scroll Reveal Animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
